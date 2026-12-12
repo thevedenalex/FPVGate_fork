@@ -1,0 +1,31 @@
+name: Build ESP32-S3 N16R8
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-n16r8.yml"
+      - "targets/ESP32S3N16R8.ini"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install platformio
+      - run: pio run -e ESP32S3N16R8
+      - run: pio run -e ESP32S3N16R8 -t buildfs
+      - name: Package images
+        run: |
+          mkdir flash
+          cp .pio/build/ESP32S3N16R8/{bootloader,partitions,firmware,littlefs}.bin flash/
+          cp ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin flash/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESP32S3N16R8
+          path: flash/
+          if-no-files-found: error
