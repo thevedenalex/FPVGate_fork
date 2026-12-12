@@ -4,40 +4,112 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100e15">
-  <meta name="description" content="FPVGate — локальный таймер FPV-гонок на ESP32-S3.">
-  <title>FPVGate</title>
-  <style>
-    :root{color-scheme:dark;--bg:#100e15;--panel:#17141e;--panel2:#211b2c;--line:#3d3449;--ink:#eeeaf5;--muted:#b8adca;--purple:#c89bff;--button:#76549b}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#302141 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{width:min(980px,100% - 32px);margin:0 auto;padding:36px 0 56px}
-    .brand{display:flex;align-items:center;gap:12px;margin-bottom:58px;color:var(--muted);font-size:14px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#c89bff,#76549b);box-shadow:0 0 28px #c89bff40}
-    .eyebrow{color:var(--purple);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-    h1{max-width:760px;margin:12px 0;font-size:clamp(38px,7vw,72px);line-height:.98;letter-spacing:-.055em}
-    .lead{max-width:650px;color:var(--muted);font-size:18px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 50px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;background:var(--panel)}.button.primary{background:var(--button);border-color:#9c79c2}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:21px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#1d1926,var(--panel))}.num{color:var(--purple);font:700 13px ui-monospace,monospace}.card h2{margin:8px 0;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
-    .note{margin-top:20px;padding:18px;border:1px solid #76549b;border-radius:14px;background:#211b2c;color:var(--muted)}.note strong{color:var(--ink)}
-    footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}a{color:var(--purple)}
-    @media(max-width:700px){main{padding-top:24px}.brand{margin-bottom:42px}.grid{grid-template-columns:1fr}}
-  </style>
+  <meta name="description" content="Сборка, прошивка и настройка двухплатного FPV-таймера.">
+  <title>FPVGate — сборка и прошивка</title>
+  <link rel="stylesheet" href="./guide.css">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 </head>
 <body>
-<main>
-  <div class="brand"><span class="mark" aria-hidden="true"></span><span>FPVGATE</span></div>
-  <p class="eyebrow">Локальный таймер для FPV</p>
-  <h1>Готовы к старту?</h1>
-  <p class="lead">FPVGate измеряет круги по видеосигналу дронов. ESP32-S3 создаёт Wi-Fi сеть и открывает таймер в браузере телефона или компьютера.</p>
-  <div class="actions">
-    <a class="button primary" href="http://192.168.4.1">Открыть таймер устройства →</a>
-    <a class="button" href="https://github.com/thevedenalex/FPVGate_fork/blob/main/docs/PIDTUNERA_BUILD.md">Сборка и подключение</a>
-  </div>
-  <section class="grid" aria-label="Как начать">
-    <article class="card"><span class="num">01 / ПОДКЛЮЧИТЬ</span><h2>Wi-Fi FPVGate</h2><p>Подключитесь к сети устройства. Если телефон предупреждает об отсутствии интернета, выберите «оставаться подключённым».</p></article>
-    <article class="card"><span class="num">02 / ОТКРЫТЬ</span><h2>Локальный интерфейс</h2><p>Перейдите по кнопке выше или введите <code>192.168.4.1</code>. Страница и данные гонки работают внутри локальной сети платы.</p></article>
-    <article class="card"><span class="num">03 / НАСТРОИТЬ</span><h2>Пилоты и приёмник</h2><p>Выберите приёмник, задайте частоты пилотов и откалибруйте пороги по реальным пролётам. Перед гонкой проверьте короткий тест.</p></article>
-  </section>
-  <div class="note"><strong>Важно:</strong> эта Pages-страница — справка и стартовая точка. Для живых кругов откройте интерфейс ESP32-S3 по локальному адресу; GitHub Pages не принимает телеметрию устройства.</div>
-  <footer><a href="https://github.com/thevedenalex/FPVGate_fork">Исходный код на GitHub</a>.</footer>
-</main>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./">FPV<span>Gate</span></a>
+      <nav aria-label="Разделы">
+        <a href="#boards">Платы</a><a href="#wiring">Схема</a><a href="#flash">Прошивка</a><a href="#race">Гонка</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Собери свой<br><strong>FPV-таймер</strong></h1>
+      <p>Две платы, один источник питания. Прошей их из браузера и считай круги с телефона или ПК.</p>
+      <a class="button" href="#boards">Начать сборку <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <section id="boards" aria-labelledby="boards-title">
+      <h2 id="boards-title">1. Возьми две платы</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="photo"><img src="./hardware/esp32-s3.png" alt="ESP32-S3 с двумя разъёмами USB-C"></div>
+          <div class="copy"><h3>ESP32-S3 N16R8</h3><p>Таймер и Wi-Fi. Выбирай плату с 16 МБ flash, 8 МБ PSRAM и выведенными TX и RX.</p></div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="./hardware/esp32-c5.jpg" alt="NiceMCU ESP32-C5 Mini с разъёмом USB-C"></div>
+          <div class="copy"><h3>NiceMCU ESP32-C5 Mini v1.0</h3><p>Приёмник 5,8 ГГц. Сборка проверялась на ESP32-C5HF4 v1.2 с 4 МБ flash.</p><a class="quiet" href="https://www.cnx-software.com/2026/04/28/esp32-c5-mini-usb-c-board-offers-dual-band-wifi-6-and-up-to-14x-gpio-pins-for-iot-projects/">Фото и описание C5</a></div>
+        </article>
+      </div>
+      <p class="hint">Ещё нужны провода, USB-кабель с данными, источник 5 В и USB-A гнездо с выводами VBUS/GND для питания S3.</p>
+    </section>
+
+    <section id="wiring" aria-labelledby="wiring-title">
+      <h2 id="wiring-title">2. Соедини платы</h2>
+      <p class="sub">Паяй при отключённом питании. Сделай межплатные соединения разъёмными, чтобы прошивать платы по одной.</p>
+      <figure class="scheme">
+        <svg viewBox="0 0 640 374" role="img" aria-labelledby="scheme-title scheme-desc">
+          <title id="scheme-title">Соединения ESP32-S3 и NiceMCU C5 Mini</title>
+          <desc id="scheme-desc">S3 GPIO43 идёт на C5 GPIO12. C5 GPIO11 идёт на S3 GPIO44. Земли общие. USB-C питает C5. VIN и GND C5 питают USB-вход S3 через адаптер.</desc>
+          <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#cfa8ff"/></marker></defs>
+          <rect class="board" x="16" y="52" width="216" height="242" rx="18"/>
+          <rect class="board" x="408" y="52" width="216" height="242" rx="18"/>
+          <text class="board-title" x="124" y="88" text-anchor="middle">ESP32-S3</text>
+          <text class="board-title" x="516" y="88" text-anchor="middle">NiceMCU C5 Mini</text>
+          <g class="pin">
+            <text x="218" y="128" text-anchor="end">GPIO43 / TX</text><text x="422" y="128">GPIO12 / RX</text>
+            <text x="218" y="171" text-anchor="end">GPIO44 / RX</text><text x="422" y="171">GPIO11 / TX</text>
+            <text x="218" y="215" text-anchor="end">GND</text><text x="422" y="215">GND</text>
+            <text x="218" y="259" text-anchor="end">USB через адаптер</text><text x="422" y="259">VIN / 5 В + GND</text>
+          </g>
+          <g class="signal" marker-end="url(#arrow)"><path d="M233 122H398"/><path d="M407 165H242"/></g>
+          <path class="ground" d="M232 209H408"/>
+          <path class="power" d="M408 253H232"/>
+          <path class="power" d="M516 294V322"/>
+          <text class="plug" x="516" y="348" text-anchor="middle">Вход питания USB-C · 5 В</text>
+        </svg>
+        <figcaption>S3 GPIO43 (TX) → C5 GPIO12 (RX). C5 GPIO11 (TX) → S3 GPIO44 (RX). Соедини GND плат.</figcaption>
+      </figure>
+      <p class="hint">Один источник включается в USB-C на C5. С C5 <b>VIN → VBUS</b> и <b>GND → GND</b> USB-A гнезда. От гнезда обычным кабелем подай питание в разъём <b>USB</b> на S3. Площадку <b>5V</b> на S3 оставь свободной. Перед подключением S3 проверь полярность и 5 В на адаптере.</p>
+    </section>
+
+    <section id="flash" aria-labelledby="flash-title">
+      <h2 id="flash-title">3. Прошей платы по очереди</h2>
+      <p class="sub">Открой эту страницу на ПК в Chrome или Edge. Отсоедини межплатные провода и подключай к ПК только ту плату, которую прошиваешь. Если на плате уже есть нужные данные, сохрани их перед установкой.</p>
+      <div class="grid">
+        <article class="card copy flash">
+          <h3>Сначала ESP32-S3</h3>
+          <p>Подключи кабель к разъёму <b>USB</b> на S3. Нажми «Прошить S3», выбери её порт и подтверди установку. После завершения отключи плату от ПК.</p>
+          <esp-web-install-button manifest="./firmware/s3/manifest.json">
+            <button type="button" class="button" slot="activate">Прошить S3</button>
+            <span slot="unsupported">Для прошивки открой страницу в Chrome или Edge на ПК.</span>
+            <span slot="not-allowed">Для прошивки открой эту страницу по HTTPS.</span>
+          </esp-web-install-button>
+          <a class="quiet" href="https://github.com/thevedenalex/FPVGate_fork/actions/runs/48980070530">Архив сборки S3</a>
+        </article>
+        <article class="card copy flash">
+          <h3>Затем NiceMCU C5 Mini</h3>
+          <p>Подключи к ПК C5 через USB-C. Нажми «Прошить C5», выбери её порт и подтверди установку. После завершения отключи плату от ПК.</p>
+          <esp-web-install-button manifest="./firmware/c5/manifest.json">
+            <button type="button" class="button" slot="activate">Прошить C5</button>
+            <span slot="unsupported">Для прошивки открой страницу в Chrome или Edge на ПК.</span>
+            <span slot="not-allowed">Для прошивки открой эту страницу по HTTPS.</span>
+          </esp-web-install-button>
+          <a class="quiet" href="https://github.com/thevedenalex/FPVGate_fork/actions/runs/48980383047">Архив сборки C5</a><a class="quiet" href="https://github.com/LouisHitchcock/FPVGateC5MK">Исходный проект C5MK</a>
+        </article>
+      </div>
+      <details>
+        <summary>Плата не появляется в списке портов</summary>
+        <p>Проверь, что кабель передаёт данные, и закрой монитор порта. Удерживая <b>BOOT</b>, коротко нажми <b>RST</b>, затем отпусти <b>BOOT</b> и повтори установку. После записи нажми <b>RST</b> без BOOT, если плата не стартовала сама.</p>
+      </details>
+    </section>
+
+    <section id="race" aria-labelledby="race-title">
+      <h2 id="race-title">4. Настрой первый круг</h2>
+      <ol class="steps">
+        <li><b>Подключись к таймеру.</b> Восстанови соединения по схеме и подай питание через C5. На телефоне или ПК выбери Wi-Fi <code>FPVGate_XXXX</code>, пароль <code>fpvgate1</code>. Открой <a href="http://192.168.4.1/">192.168.4.1</a>.</li>
+        <li><b>Включи приёмник.</b> В <b>Configuration → Device → Receiver &amp; battery</b> выбери <b>ESP32-C5 Multi-Pilot</b> в поле <b>Receiver Module</b> и сохрани.</li>
+        <li><b>Выставь пороги.</b> В <b>Calibration</b> проверь статус C5, задай частоту VTX в МГц в первом слоте и включи для него <b>Race</b>. На графике поставь <b>Enter</b> между фоном и пиками прохода, <b>Exit</b> ниже <b>Enter</b>.</li>
+        <li><b>Проверь засечку.</b> Нажми <b>Start Race</b> и сделай два прохода с паузой больше минимального времени круга. Первый отмечается как <b>Gate 1</b>, второй даёт время круга.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://github.com/thevedenalex/FPVGate_fork/blob/main/docs/PIDTUNERA_BUILD.md">Подробная инструкция</a><a href="https://github.com/thevedenalex/FPVGate_fork">Исходники</a></footer>
 </body>
 </html>

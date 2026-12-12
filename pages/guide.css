@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  --bg: #100e15;
+  --panel: #191520;
+  --line: #393047;
+  --ink: #f3edf9;
+  --muted: #c2b5d0;
+  --accent: #cfa8ff;
+  --heat: #ffc879;
+  --ground: #9fa0be;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 75% 0, #2b1c3e 0, transparent 38rem), var(--bg);
+  color: var(--ink);
+  font: 1rem/1.6 "Segoe UI", system-ui, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(940px, calc(100% - 32px)); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--line); }
+.bar, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.bar { justify-content: space-between; padding: 1rem 0; }
+.brand { color: var(--ink); font-size: 1.25rem; font-weight: 800; text-decoration: none; }
+.brand span, h1 strong { color: var(--accent); }
+nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+nav a:hover { color: var(--ink); }
+.intro { padding: clamp(2.5rem, 8vw, 5rem) 0 1rem; }
+h1, h2, h3 { margin: 0; line-height: 1.12; }
+h1 { font-size: clamp(3rem, 9vw, 6rem); letter-spacing: -.065em; }
+h2 { font-size: clamp(1.7rem, 5vw, 2.45rem); letter-spacing: -.035em; }
+h3 { font-size: 1.22rem; }
+.intro p { max-width: 39rem; color: var(--muted); font-size: 1.16rem; }
+.button {
+  display: inline-flex; gap: .6rem; align-items: center; justify-content: center;
+  min-height: 48px; padding: .6rem 1.05rem; border: 0; border-radius: .65rem;
+  background: var(--accent); color: #201329; font: inherit; font-weight: 750;
+  cursor: pointer; text-decoration: none;
+}
+.button:hover { background: #e4ceff; }
+section { margin-block: 3.2rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.15rem; }
+.card, .scheme, details, .steps li { border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); }
+.card { overflow: hidden; }
+.photo { background: white; display: grid; place-items: center; height: clamp(175px, 30vw, 255px); padding: 1rem; }
+.photo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.copy { padding: 1.15rem; }
+.copy p, .sub, .hint, figcaption, details p { color: var(--muted); }
+.copy p { margin: .55rem 0; }
+.quiet { display: inline-block; font-size: .87rem; }
+.flash { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.flash esp-web-install-button { margin-top: auto; padding-top: .5rem; }
+esp-web-install-button:not(:defined) > * { display: none; }
+esp-web-install-button:not(:defined)::before { content: "Загрузка прошивальщика…"; color: var(--muted); }
+.scheme { margin: 1rem 0; padding: clamp(.25rem, 2vw, 1.3rem); }
+.scheme svg { display: block; width: 100%; height: auto; }
+.board { fill: #251c32; stroke: #625078; stroke-width: 2; }
+.board-title, .pin, .plug { fill: var(--ink); font-family: system-ui, sans-serif; }
+.board-title { font-weight: 750; font-size: 20px; }
+.pin { font-size: 17px; }
+.plug { fill: var(--heat); font-weight: 700; font-size: 18px; }
+.signal, .ground, .power { fill: none; stroke-width: 3; }
+.signal { stroke: var(--accent); }
+.ground { stroke: var(--ground); stroke-dasharray: 6 5; }
+.power { stroke: var(--heat); }
+figcaption { padding: .4rem .8rem .7rem; font-size: .9rem; }
+.hint { border-left: 3px solid var(--accent); padding-left: .9rem; }
+details { margin-top: 1rem; padding: .75rem 1rem; }
+summary { cursor: pointer; font-weight: 650; }
+.steps { counter-reset: steps; list-style: none; padding: 0; display: grid; gap: .65rem; }
+.steps li { position: relative; padding: .9rem 1rem .9rem 3rem; }
+.steps li::before {
+  counter-increment: steps; content: counter(steps);
+  position: absolute; top: .9rem; left: 1rem; color: var(--accent); font-weight: 750;
+}
+code { color: var(--accent); }
+footer { display: flex; flex-wrap: wrap; gap: .8rem 1.25rem; border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; }
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  section { margin-block: 2.25rem; }
+  .photo { height: 195px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

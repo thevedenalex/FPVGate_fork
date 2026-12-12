@@ -1,0 +1,14 @@
+{
+  "name": "FPVGate · NiceMCU C5 Mini",
+  "version": "1.3.0 · experimental",
+  "new_install_prompt_erase": false,
+  "builds": [{
+    "chipFamily": "ESP32-C5",
+    "parts": [
+      { "path": "bootloader.bin", "offset": 8192 },
+      { "path": "partitions.bin", "offset": 32768 },
+      { "path": "ota_data_initial.bin", "offset": 61440 },
+      { "path": "firmware.bin", "offset": 131072 }
+    ]
+  }]
+}
