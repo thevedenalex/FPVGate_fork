@@ -247,10 +247,18 @@
 #define PIN_BUZZER 6           // Buzzer on GPIO6 (GPIO5 used for RGB LED)
 #define BUZZER_INVERTED false
 // SD Card SPI pins (tested and working configuration)
+#if defined(FPVGATE_S3_N16R8)
+// GPIO35–37 are reserved for octal PSRAM on the N16R8 module.
+#define PIN_SD_CS 39
+#define PIN_SD_SCK 7
+#define PIN_SD_MOSI 8
+#define PIN_SD_MISO 9
+#else
 #define PIN_SD_CS 39
 #define PIN_SD_SCK 36
 #define PIN_SD_MOSI 35
 #define PIN_SD_MISO 37
+#endif
 // I2S audio output (MAX98357A DAC) — disabled. The feature was never finished,
 // and this is the only board it was ever built for. The DevKitC-1 N8 has no
 // PSRAM, so the RAM and flash it cost were being spent on nothing. Defining
