@@ -1,0 +1,49 @@
+name: Build NiceMCU C5 Mini
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-nicemcu-c5.yml"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: LouisHitchcock/FPVGateC5MK
+          ref: 561a12aa2416fbf9cb8ab47740503682761de43e
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install platformio
+      - name: Configure NiceMCU receiver
+        working-directory: multipilot
+        run: |
+          cat > platformio_local_nicemcu.ini <<'INI'
+          [env:nicemcu_c5mini]
+          extends = env:c5mkaio
+          board_upload.flash_size = 4MB
+          board_build.cmake_extra_args =
+              ${env:c5zero.board_build.cmake_extra_args}
+              -DNODE_UART_RX_PIN=12
+              -DNODE_UART_TX_PIN=11
+              -DNODE_BOARD=nicemcu_c5mini
+              -DSDKCONFIG_DEFAULTS=sdkconfig.c5mkaio.defaults
+          INI
+          # Disable the upstream status LED driver: it uses a different GPIO.
+          sed -i 's/^void begin() { xTaskCreate(task,.*$/void begin() {}/' src/status_led.cpp
+          grep -Fx 'void begin() {}' src/status_led.cpp
+      - run: pio run -d multipilot -e nicemcu_c5mini
+      - name: Package images
+        working-directory: multipilot
+        run: |
+          mkdir flash
+          cp .pio/build/nicemcu_c5mini/{bootloader,partitions,ota_data_initial,firmware}.bin flash/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NiceMCU-C5-Mini-experimental
+          path: multipilot/flash/
+          if-no-files-found: error
