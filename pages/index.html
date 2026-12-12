@@ -37,7 +37,7 @@
           <div class="copy"><h3>NiceMCU ESP32-C5 Mini v1.0</h3><p>Приёмник 5,8 ГГц. Сборка проверялась на ESP32-C5HF4 v1.2 с 4 МБ flash.</p><a class="quiet" href="https://www.cnx-software.com/2026/04/28/esp32-c5-mini-usb-c-board-offers-dual-band-wifi-6-and-up-to-14x-gpio-pins-for-iot-projects/">Фото и описание C5</a></div>
         </article>
       </div>
-      <p class="hint">Ещё нужны провода, USB-кабель с данными, источник 5 В и USB-A гнездо с выводами VBUS/GND для питания S3.</p>
+      <p class="hint">Ещё нужны провода, USB-кабель с данными и источник питания 5 В.</p>
     </section>
 
     <section id="wiring" aria-labelledby="wiring-title">
@@ -46,7 +46,7 @@
       <figure class="scheme">
         <svg viewBox="0 0 640 374" role="img" aria-labelledby="scheme-title scheme-desc">
           <title id="scheme-title">Соединения ESP32-S3 и NiceMCU C5 Mini</title>
-          <desc id="scheme-desc">S3 GPIO43 идёт на C5 GPIO12. C5 GPIO11 идёт на S3 GPIO44. Земли общие. USB-C питает C5. VIN и GND C5 питают USB-вход S3 через адаптер.</desc>
+          <desc id="scheme-desc">S3 GPIO43 идёт на C5 GPIO12. C5 GPIO11 идёт на S3 GPIO44. USB-C питает C5. Контакты 5V и GND соединены напрямую с одноимёнными контактами S3.</desc>
           <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#cfa8ff"/></marker></defs>
           <rect class="board" x="16" y="52" width="216" height="242" rx="18"/>
           <rect class="board" x="408" y="52" width="216" height="242" rx="18"/>
@@ -56,7 +56,7 @@
             <text x="218" y="128" text-anchor="end">GPIO43 / TX</text><text x="422" y="128">GPIO12 / RX</text>
             <text x="218" y="171" text-anchor="end">GPIO44 / RX</text><text x="422" y="171">GPIO11 / TX</text>
             <text x="218" y="215" text-anchor="end">GND</text><text x="422" y="215">GND</text>
-            <text x="218" y="259" text-anchor="end">USB через адаптер</text><text x="422" y="259">VIN / 5 В + GND</text>
+            <text x="218" y="259" text-anchor="end">5V</text><text x="422" y="259">VIN / 5V</text>
           </g>
           <g class="signal" marker-end="url(#arrow)"><path d="M233 122H398"/><path d="M407 165H242"/></g>
           <path class="ground" d="M232 209H408"/>
@@ -64,9 +64,9 @@
           <path class="power" d="M516 294V322"/>
           <text class="plug" x="516" y="348" text-anchor="middle">Вход питания USB-C · 5 В</text>
         </svg>
-        <figcaption>S3 GPIO43 (TX) → C5 GPIO12 (RX). C5 GPIO11 (TX) → S3 GPIO44 (RX). Соедини GND плат.</figcaption>
+        <figcaption>S3 GPIO43 (TX) → C5 GPIO12 (RX). C5 GPIO11 (TX) → S3 GPIO44 (RX). Соедини 5V с 5V и GND с GND.</figcaption>
       </figure>
-      <p class="hint">Один источник включается в USB-C на C5. С C5 <b>VIN → VBUS</b> и <b>GND → GND</b> USB-A гнезда. От гнезда обычным кабелем подай питание в разъём <b>USB</b> на S3. Площадку <b>5V</b> на S3 оставь свободной. Перед подключением S3 проверь полярность и 5 В на адаптере.</p>
+      <p class="hint">В рабочей сборке соединены <b>5V ↔ 5V</b> (на C5 этот вывод также обозначается как <b>VIN</b>) и <b>GND ↔ GND</b>. Подай питание через <b>USB-C на C5</b>. Для отдельной прошивки отключи межплатные провода питания и UART.</p>
     </section>
 
     <section id="flash" aria-labelledby="flash-title">
