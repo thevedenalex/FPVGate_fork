@@ -51,9 +51,9 @@
          hardcoded rather than themed, because the theme is applied by script.js
          which has not run yet; prefers-color-scheme keeps it bearable either way. */
       :root {
-        --sk-bg: #1a1d21;
-        --sk-panel: #23272d;
-        --sk-shimmer: #2e333a;
+        --sk-bg: #100e15;
+        --sk-panel: #17141e;
+        --sk-shimmer: #30283b;
       }
       @media (prefers-color-scheme: light) {
         :root {
@@ -1708,7 +1708,7 @@
                 <select id="themeSelect" onchange="changeTheme()">
                   <optgroup label="Material" data-i18n-label="settings.themes.group_material">
                     <option value="lighter">Material Lighter</option>
-                    <option value="oceanic" selected>Material Oceanic</option>
+                    <option value="oceanic">Material Oceanic</option>
                     <option value="darker">Material Darker</option>
                     <option value="palenight">Material Palenight</option>
                     <option value="deepocean">Material Deep Ocean</option>
@@ -1735,7 +1735,8 @@
                     <option value="lightowl">Light Owl</option>
                     <option value="moonlight">Moonlight</option>
                   </optgroup>
-                  <optgroup label="Custom" data-i18n-label="settings.themes.group_custom">
+                  <optgroup label="PID Tunera" data-i18n-label="settings.themes.group_custom">
+                    <option value="pidtunera" selected>PID Tunera</option>
                     <option value="custom" data-i18n="settings.themes.custom_option">Custom Theme</option>
                   </optgroup>
                 </select>

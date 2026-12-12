@@ -872,7 +872,7 @@ void Config::fromJson(JsonObject source) {
         modified = true;
     }
     if (!source["theme"].isNull() && source["theme"] != conf.theme) {
-        strlcpy(conf.theme, source["theme"] | "oceanic", sizeof(conf.theme));
+        strlcpy(conf.theme, source["theme"] | "pidtunera", sizeof(conf.theme));
         modified = true;
     }
     if (!source["selectedVoice"].isNull()) {
@@ -1792,7 +1792,7 @@ void Config::setDefaults(void) {
     strlcpy(conf.pilotCallsign, "Louis", sizeof(conf.pilotCallsign));  // Default callsign
     strlcpy(conf.pilotPhonetic, "Louie", sizeof(conf.pilotPhonetic));  // Default phonetic
     conf.pilotColor = 0x0080FF;  // Default blue color
-    strlcpy(conf.theme, "oceanic", sizeof(conf.theme));  // Default theme
+    strlcpy(conf.theme, "pidtunera", sizeof(conf.theme));  // Default theme
     strlcpy(conf.selectedVoice, "default", sizeof(conf.selectedVoice));  // Default voice
     strlcpy(conf.lapFormat, "timeonly", sizeof(conf.lapFormat));  // Default lap format
     strlcpy(conf.ssid, "", sizeof(conf.ssid));  // Empty WiFi credentials

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e15">
+  <meta name="description" content="PID Tunera edition of FPVGate: local FPV race timing on ESP32-S3.">
+  <title>FPVGate · PID Tunera</title>
+  <style>
+    :root{color-scheme:dark;--bg:#100e15;--panel:#17141e;--panel2:#211b2c;--line:#3d3449;--ink:#eeeaf5;--muted:#b8adca;--purple:#c89bff;--button:#76549b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#302141 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(980px,100% - 32px);margin:0 auto;padding:36px 0 56px}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:58px;color:var(--muted);font-size:14px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#c89bff,#76549b);box-shadow:0 0 28px #c89bff40}
+    .eyebrow{color:var(--purple);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    h1{max-width:760px;margin:12px 0;font-size:clamp(38px,7vw,72px);line-height:.98;letter-spacing:-.055em}
+    .lead{max-width:650px;color:var(--muted);font-size:18px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 50px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;background:var(--panel)}.button.primary{background:var(--button);border-color:#9c79c2}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:21px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#1d1926,var(--panel))}.num{color:var(--purple);font:700 13px ui-monospace,monospace}.card h2{margin:8px 0;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .note{margin-top:20px;padding:18px;border:1px solid #76549b;border-radius:14px;background:#211b2c;color:var(--muted)}.note strong{color:var(--ink)}
+    footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}a{color:var(--purple)}
+    @media(max-width:700px){main{padding-top:24px}.brand{margin-bottom:42px}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand"><span class="mark" aria-hidden="true"></span><span>FPVGATE <span style="color:#c89bff">× PID TUNERA</span></span></div>
+  <p class="eyebrow">Локальный таймер для FPV</p>
+  <h1>Готовы к старту?</h1>
+  <p class="lead">FPVGate измеряет круги по видеосигналу дронов. ESP32-S3 создаёт Wi-Fi сеть и открывает таймер в браузере телефона или компьютера.</p>
+  <div class="actions">
+    <a class="button primary" href="http://192.168.4.1">Открыть таймер устройства →</a>
+    <a class="button" href="https://github.com/thevedenalex/FPVGate_fork/blob/main/docs/PIDTUNERA_BUILD.md">Сборка и подключение</a>
+  </div>
+  <section class="grid" aria-label="Как начать">
+    <article class="card"><span class="num">01 / ПОДКЛЮЧИТЬ</span><h2>Wi-Fi FPVGate</h2><p>Подключитесь к сети устройства. Если телефон предупреждает об отсутствии интернета, выберите «оставаться подключённым».</p></article>
+    <article class="card"><span class="num">02 / ОТКРЫТЬ</span><h2>Локальный интерфейс</h2><p>Перейдите по кнопке выше или введите <code>192.168.4.1</code>. Страница и данные гонки работают внутри локальной сети платы.</p></article>
+    <article class="card"><span class="num">03 / НАСТРОИТЬ</span><h2>Пилоты и приёмник</h2><p>Выберите приёмник, задайте частоты пилотов и откалибруйте пороги по реальным пролётам. Перед гонкой проверьте короткий тест.</p></article>
+  </section>
+  <div class="note"><strong>Важно:</strong> эта Pages-страница — справка и стартовая точка. Для живых кругов откройте интерфейс ESP32-S3 по локальному адресу; GitHub Pages не принимает телеметрию устройства.</div>
+  <footer>FPVGate firmware and interface, adapted to the PID Tunera palette. <a href="https://github.com/thevedenalex/FPVGate_fork">Исходный код на GitHub</a>.</footer>
+</main>
+</body>
+</html>

@@ -1,14 +1,28 @@
 :root {
-  --primary-color: #FAFAFA;
-  --primary-color-dark: #E0E0E0;
-  --secondary-color: #90A4AE;
-  --background-color: #FFFFFF;
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F5F5F5;
-  --text-color: #212121;
-  --border-color: #E0E0E0;
-  --table-even-bg: #F5F5F5;
-  --tabcontent-bg: #FAFAFA;
+  --primary-color: #76549B;
+  --primary-color-dark: #60427F;
+  --secondary-color: #C89BFF;
+  --background-color: #100E15;
+  --bg-primary: #17141E;
+  --bg-secondary: #211B2C;
+  --text-color: #EEEAF5;
+  --border-color: #3D3449;
+  --table-even-bg: #1D1926;
+  --tabcontent-bg: #17141E;
+}
+
+/* PID Tunera: dark plum surfaces with a lavender highlight */
+[data-theme="pidtunera"] {
+  --primary-color: #76549B;
+  --primary-color-dark: #60427F;
+  --secondary-color: #C89BFF;
+  --background-color: #100E15;
+  --bg-primary: #17141E;
+  --bg-secondary: #211B2C;
+  --text-color: #EEEAF5;
+  --border-color: #3D3449;
+  --table-even-bg: #1D1926;
+  --tabcontent-bg: #17141E;
 }
 
 /* Material Oceanic */
